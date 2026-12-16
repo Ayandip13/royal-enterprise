@@ -18,6 +18,8 @@ export const COMPANY_INFO = {
   officeHours: 'Mon - Sun: 9:00 AM - 9:00 PM IST',
   mapUrl: 'https://maps.google.com/?q=Kolkata',
   website: 'www.royalenterprisesp.com',
+  fssaiLicense: '12826019001213',
+  gstNumber: '19ACNPC7297C1ZC',
   
   // Social media profile links / IDs
   socials: {

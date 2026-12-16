@@ -44,7 +44,7 @@ const Contact = () => {
     if (!formData.customerName.trim()) newErrors.customerName = 'Full name is required.';
     if (!formData.phone.trim()) newErrors.phone = 'Phone number is required.';
     if (!formData.email.trim()) newErrors.email = 'Email address is required.';
-    if (!formData.eventDate) newErrors.eventDate = 'Event date (or target month) is required.';
+    if (!formData.eventDate) newErrors.eventDate = 'Event date is required.';
 
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
@@ -424,16 +424,26 @@ const Contact = () => {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div className="space-y-1.5">
                       <label className="text-xs font-semibold uppercase tracking-wider text-[#D6B56F] block">
-                        Event Date (or target month) *
+                        Event Date *
                       </label>
                       <input
-                        type="text"
+                        type="date"
                         name="eventDate"
                         value={formData.eventDate}
                         onChange={handleChange}
-                        placeholder="e.g. 15 Dec 2026 or Jan 2027"
+                        onClick={(e) => {
+                          if (typeof e.currentTarget.showPicker === 'function') {
+                            try {
+                              e.currentTarget.showPicker();
+                            } catch (_) {
+                              // Fallback to native browser focus behavior
+                            }
+                          }
+                        }}
+                        min={new Date().toISOString().split('T')[0]}
                         required
-                        className="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-[#D6B56F]"
+                        style={{ colorScheme: 'dark' }}
+                        className="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-sm text-white focus:outline-none focus:border-[#D6B56F] cursor-pointer"
                       />
                       {errors.eventDate && (
                         <span className="text-[11px] text-rose-300 block">{errors.eventDate}</span>

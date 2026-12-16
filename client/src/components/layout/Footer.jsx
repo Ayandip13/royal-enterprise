@@ -236,6 +236,40 @@ const Footer = ({ onOpenQuoteModal }) => {
 
         </div>
 
+        {/* Regulatory & Statutory Credentials Strip (FSSAI + GST) */}
+        <div className="mb-4 rounded-xl bg-white/[0.04] border border-[#D6B56F]/25 px-5 py-4 flex flex-col sm:flex-row items-center justify-between gap-4 font-sans">
+          <div className="flex items-center space-x-3.5">
+            <div className="bg-white/95 px-2.5 py-1.5 rounded-md shadow-sm flex items-center justify-center shrink-0">
+              <img
+                src="/images/fssai-logo.png"
+                alt="FSSAI Certified Catering"
+                className="h-6 sm:h-7 w-auto object-contain"
+              />
+            </div>
+            <div className="text-left">
+              <span className="text-[10px] uppercase tracking-[0.18em] text-[#D6B56F] font-semibold block">
+                FSSAI Licensed Caterer
+              </span>
+              <span className="text-xs sm:text-sm font-mono font-semibold text-white tracking-wider">
+                Lic. No. {COMPANY_INFO.fssaiLicense}
+              </span>
+            </div>
+          </div>
+
+          <div className="hidden sm:block h-8 w-px bg-white/10" />
+
+          <div className="flex items-center space-x-3 text-center sm:text-right">
+            <div>
+              <span className="text-[10px] uppercase tracking-[0.18em] text-[#D6B56F] font-semibold block">
+                Registered GSTIN
+              </span>
+              <span className="text-xs sm:text-sm font-mono font-semibold text-white tracking-wider">
+                GST No. {COMPANY_INFO.gstNumber}
+              </span>
+            </div>
+          </div>
+        </div>
+
         {/* Subtle Antique Ornamental Divider */}
         <OrnamentalDivider className="my-6 text-[#D6B56F]/25" />
 

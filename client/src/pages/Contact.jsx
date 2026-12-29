@@ -33,7 +33,8 @@ const Contact = () => {
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+    const nextValue = name === 'phone' ? value.replace(/\D/g, '').slice(0, 10) : value;
+    setFormData((prev) => ({ ...prev, [name]: nextValue }));
     if (errors[name]) {
       setErrors((prev) => ({ ...prev, [name]: null }));
     }
@@ -42,7 +43,11 @@ const Contact = () => {
   const validate = () => {
     const newErrors = {};
     if (!formData.customerName.trim()) newErrors.customerName = 'Full name is required.';
-    if (!formData.phone.trim()) newErrors.phone = 'Phone number is required.';
+    if (!formData.phone.trim()) {
+      newErrors.phone = 'Mobile number is required.';
+    } else if (!/^\d{10}$/.test(formData.phone)) {
+      newErrors.phone = 'Please enter a valid 10-digit mobile number.';
+    }
     if (!formData.email.trim()) newErrors.email = 'Email address is required.';
     if (!formData.eventDate) newErrors.eventDate = 'Event date is required.';
 
@@ -369,10 +374,13 @@ const Contact = () => {
                       </label>
                       <input
                         type="tel"
+                        inputMode="numeric"
                         name="phone"
                         value={formData.phone}
                         onChange={handleChange}
-                        placeholder="+91 98310 11474"
+                        maxLength={10}
+                        pattern="[0-9]{10}"
+                        placeholder="e.g. 9831011474 (10 digits)"
                         required
                         className="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-[#D6B56F]"
                       />

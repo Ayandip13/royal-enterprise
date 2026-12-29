@@ -138,7 +138,7 @@ const Navbar = ({ onOpenQuoteModal }) => {
 
               {/* Real Social Icon Quick Links */}
               <div className="flex items-center space-x-1.5 pl-1 border-l border-[#E8DFD3] dark:border-[#244C4A]">
-                {/* Real Instagram Icon */}
+                {/* Real Instagram Icon (Temporarily commented out)
                 <a
                   href={COMPANY_INFO.socials.instagram}
                   target="_blank"
@@ -149,6 +149,7 @@ const Navbar = ({ onOpenQuoteModal }) => {
                 >
                   <InstagramIcon className="w-4 h-4 transition-transform duration-200 group-hover:scale-110" />
                 </a>
+                */}
 
                 {/* Real Facebook Icon */}
                 <a
@@ -255,6 +256,7 @@ const Navbar = ({ onOpenQuoteModal }) => {
                 >
                   <WhatsAppIcon className="w-4 h-4" />
                 </a>
+                {/* Instagram Icon (Temporarily commented out)
                 <a
                   href={COMPANY_INFO.socials.instagram}
                   target="_blank"
@@ -265,6 +267,7 @@ const Navbar = ({ onOpenQuoteModal }) => {
                 >
                   <InstagramIcon className="w-4 h-4" />
                 </a>
+                */}
                 <a
                   href={COMPANY_INFO.socials.facebook}
                   target="_blank"

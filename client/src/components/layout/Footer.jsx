@@ -56,6 +56,7 @@ const Footer = ({ onOpenQuoteModal }) => {
               >
                 <WhatsAppIcon className="w-4 h-4" />
               </a>
+              {/* Instagram Icon (Temporarily commented out)
               <a
                 href={COMPANY_INFO.socials.instagram}
                 target="_blank"
@@ -66,6 +67,7 @@ const Footer = ({ onOpenQuoteModal }) => {
               >
                 <InstagramIcon className="w-4 h-4" />
               </a>
+              */}
               <a
                 href={COMPANY_INFO.socials.facebook}
                 target="_blank"
